@@ -8,6 +8,8 @@ const GET_PRODUCTS_BY_FILTERS = gql`
       size
       price
       category
+      isPromotional
+      isBestSeller
     }
   }
 `;

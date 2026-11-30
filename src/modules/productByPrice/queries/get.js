@@ -24,6 +24,8 @@ const GET_PRODUCTS_BY_PRICE = gql`
       hasVariants
       }
       isCombo
+      isPromotional
+      isBestSeller
     }
   }
 `;

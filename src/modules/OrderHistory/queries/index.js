@@ -71,6 +71,8 @@ export const GET_ORDER_HISTORY = gql`
             value
           }
           isCombo
+          isPromotional
+          isBestSeller
         }
       }
     }

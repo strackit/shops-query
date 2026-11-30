@@ -82,7 +82,9 @@ export const GET_PRODUCTS = gql`
       totalQty
       hasVariants
     }
-    isCombo    
+    isCombo
+    isPromotional
+    isBestSeller
   }
 }
 `;
@@ -132,7 +134,9 @@ export const GET_ALL_PRODUCTS = gql`
       totalQty
       hasVariants
     }
-    isCombo  
+    isCombo
+    isPromotional
+    isBestSeller
   }
 }
 `;

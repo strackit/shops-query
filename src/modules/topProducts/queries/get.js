@@ -46,6 +46,8 @@ const GET_TOP_PRODUCTS = gql`
       hasVariants
       }
       isCombo
+      isPromotional
+      isBestSeller
     }
   }
 `;
@@ -69,6 +71,8 @@ const GET_BASIC_DETAILS_OF_TOP_PRODUCTS = gql`
       description
       isOnline
       noStock
+      isPromotional
+      isBestSeller
     }
   }
 `;

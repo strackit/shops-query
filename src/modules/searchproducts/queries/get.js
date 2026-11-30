@@ -48,6 +48,8 @@ const SEARCH_PRODUCTS = gql`
       hasVariants
       }
       isCombo
+      isPromotional
+      isBestSeller
     }
   }
 `;

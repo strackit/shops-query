@@ -34,6 +34,8 @@ export const GET_OFFER_PRODUCTS = gql`
       hasVariants
     }
     isCombo
+    isPromotional
+    isBestSeller
   }
 }`;
 
@@ -56,6 +58,8 @@ export const GET_OFFER_PRODUCTS_BASIC_DETAILS = gql`
     description
     isOnline
     noStock
+    isPromotional
+    isBestSeller
   }
 }`;
 
