@@ -36,6 +36,8 @@ export const GET_COMBO_PRODUCTS = gql`
       variantOf
       isCombo
       stockStatus { totalQty hasVariants }
+      isPromotional
+      isBestSeller
     }
   }
 `;

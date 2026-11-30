@@ -46,6 +46,8 @@ const PRODUCTS_BY_CATEGORY = gql`
       hasVariants
       }
       isCombo
+      isPromotional
+      isBestSeller
     }
   }
 `;
