@@ -141,8 +141,27 @@ export const GET_ALL_PRODUCTS = gql`
 }
 `;
 
-export const fetchallProducts = async (shopId, start = null, userId = null, end = null) => {
+// Accepts true/false, 1/0 or "true"/"false"; null/undefined/'' means "not set".
+const toBoolean = (value) => {
+  if (value === null || value === undefined || value === '') return null;
+  return value === true || value === 1 || value === 'true' || value === '1';
+};
+
+// Adds isPromotional / isBestSeller to the GraphQL filter only when they are set.
+const applyFlagFilters = (filter, isPromotional, isBestSeller) => {
+  const promotional = toBoolean(isPromotional);
+  const bestSeller = toBoolean(isBestSeller);
+  if (promotional !== null) {
+    filter.isPromotional = promotional;
+  }
+  if (bestSeller !== null) {
+    filter.isBestSeller = bestSeller;
+  }
+};
+
+export const fetchallProducts = async (shopId, start = null, userId = null, end = null, isPromotional = null, isBestSeller = null) => {
   const variables = { filter: {} };
+  applyFlagFilters(variables.filter, isPromotional, isBestSeller);
   if (shopId) {
     variables.filter.shopId = Number(shopId);
   }
@@ -167,8 +186,9 @@ export const fetchallProducts = async (shopId, start = null, userId = null, end 
   }
 };
 
-export const fetchProducts = async ({ shopId = null, productId = null, categoryId = null, masterCategoryId = null, start = null, userId = null, end = null, byProductId = false }) => {
+export const fetchProducts = async ({ shopId = null, productId = null, categoryId = null, masterCategoryId = null, start = null, userId = null, end = null, byProductId = false, isPromotional = null, isBestSeller = null }) => {
   const variables = { filter: {} };
+  applyFlagFilters(variables.filter, isPromotional, isBestSeller);
 
   if (shopId) {
     variables.filter.shopId = Number(shopId);
