@@ -44,6 +44,7 @@ import * as otpBasedAuth from './src/modules/otpBasedAuth/index.js';
 import * as attachments from './src/modules/attachments/index.js';
 import * as shippingZoneRate from './src/modules/ShippingZoneRate/index.js';
 import whyChooseUs from './src/modules/whyChooseUs/index.js';
+import * as productEnquiry from './src/modules/productEnquiry/index.js';
 
 // Release 0.5
 
@@ -93,5 +94,6 @@ export default {
   otpBasedAuth,
   attachments,
   shippingZoneRate,
-  whyChooseUs
+  whyChooseUs,
+  productEnquiry
 };
